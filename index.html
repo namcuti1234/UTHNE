@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MBTI UTH - Hướng Nghiệp 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#8B0000,#228B22);color:#fff;min-height:100vh;position:relative;overflow-x:hidden}
+    .snowflake{position:absolute;color:#fff;font-size:1.3em;pointer-events:none;animation:fall linear infinite;user-select:none}
+    @keyframes fall{to{transform:translateY(100vh);opacity:0}}
+    header{background:linear-gradient(135deg,#C21807,#D32F2F);text-align:center;padding:60px 20px;border-bottom:10px solid #FFD700;box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+    header h1{font-family:'Mountains of Christmas',cursive;font-size:4.2rem;margin-bottom:8px;text-shadow:0 5px 15px rgba(0,0,0,0.5)}
+    .container{max-width:920px;margin:0 auto;padding:20px}
+    #welcome,#main-content,#result{display:none;text-align:center}
+    #welcome{display:block;padding:60px 20px}
+    .btn{background:#FFD700;color:#8B0000;padding:15px 35px;font-size:1.3rem;font-weight:700;border:none;border-radius:50px;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,0.3);transition:.3s}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+    .progress-bar{height:10px;background:rgba(255,255,255,0.25);border-radius:5px;overflow:hidden;margin:35px 0}
+    #progress{height:100%;width:0;background:#FFD700;transition:width .5s ease}
+    .question{background:rgba(255,255,255,0.15);padding:22px;border-radius:18px;margin-bottom:22px;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2)}
+    .question p{font-size:1.15rem;margin-bottom:16px;font-weight:500}
+    .slider{width:100%;height:14px;border-radius:7px;background:rgba(255,255,255,0.3);outline:none;-webkit-appearance:none}
+    .slider::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#FFD700;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.4)}
+    .value-display{position:absolute;top:-44px;left:50%;transform:translateX(-50%);background:#FFD700;color:#8B0000;padding:8px 14px;border-radius:25px;font-weight:bold;font-size:1rem}
+    #result{background:rgba(0,0,0,0.6);padding:60px 30px;border-radius:28px;margin:50px 0;backdrop-filter:blur(15px);border:3px solid rgba(255,215,0,0.4);box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+    #mbtiType{font-size:6.5rem;font-weight:900;color:#FFD700;text-shadow:0 8px 20px rgba(0,0,0,0.7);letter-spacing:6px}
+    #personality{font-size:1.5rem;background:rgba(255,255,255,0.15);padding:20px 30px;border-radius:18px;display:inline-block;margin:25px auto;max-width:90%;border:1px solid rgba(255,255,255,0.2)}
+    #suggestions{list-style:none;margin:50px 0;display:grid;gap:22px}
+    #suggestions li{background:#FFF8E1;color:#8B0000;padding:25px;border-radius:16px;border-left:8px solid #FFD700;box-shadow:0 10px 25px rgba(0,0,0,0.15);transition:.4s;position:relative;overflow:hidden}
+    #suggestions li:hover{transform:translateY(-8px);background:#FFEB3B}
+    .rank{font-size:3.5rem;font-weight:900;color:#FFD700;opacity:0.2;position:absolute;top:-10px;left:10px}
+    .job-name{font-size:1.5rem;font-weight:700;margin-bottom:10px}
+    .fit-text{font-size:1.3rem;font-weight:700}
+    .fit-bar{height:16px;background:rgba(0,0,0,0.2);border-radius:8px;overflow:hidden;margin-top:10px}
+    .fit-fill{height:100%;background:#FFD700;border-radius:8px;width:0;transition:width 1.8s ease}
+    #advice{background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(255,255,255,0.1));padding:35px;border-radius:20px;margin:60px 0 20px;border:2px solid #FFD700;font-size:1.15rem;line-height:1.8;backdrop-filter:blur(10px)}
+    #advice strong{color:#FFD700}
+    footer{text-align:center;padding:40px;font-size:0.95rem;opacity:0.8}
+    @media(max-width:600px){
+      header h1{font-size:3rem}
+      #mbtiType{font-size:4.5rem}
+      .rank{font-size:2.5rem}
+      #advice{font-size:1.05rem;padding:25px}
+    }
+  </style>
+</head>
+<body>
+  <div id="snowflakes"></div>
+  <header>
+    <div class="container">
+      <h1>MBTI UTH</h1>
+      <p>HƯỚNG NGHIỆP CHÍNH XÁC 2025</p>
+    </div>
+  </header>
+  <div class="container">
+    <section id="welcome">
+      <h2>Chào mừng bạn đến với bài trắc nghiệm MBTI Giáng Sinh!</h2>
+      <p>Kéo thanh trượt theo mức độ đồng ý thật lòng của bạn</p>
+      <button class="btn" onclick="startQuiz()">Bắt đầu ngay</button>
+    </section>
+    <section id="main-content">
+      <div class="progress-bar"><div id="progress"></div></div>
+      <div id="questions"></div>
+      <button class="btn" onclick="submitQuiz()">Xem kết quả</button>
+    </section>
+    <section id="result">
+      <h2>Kết quả của bạn là</h2>
+      <div id="mbtiType">XXXX</div>
+      <p id="personality"></p>
+      <h3 style="color:#FFD700;margin:40px 0 20px;font-size:1.9rem">4 NGÀNH NGHỀ PHÙ HỢP NHẤT</h3>
+      <ul id="suggestions"></ul>
+      <div id="advice"></div>
+      <button class="btn" onclick="location.reload()" style="margin-top:50px">Làm lại bài</button>
+    </section>
+  </div>
+  <footer>© 2025 Nhóm 9 UTH • MBTI Giáng Sinh Edition</footer>
+
+  <script>
+    // Tuyết rơi
+    function createSnowflake(){
+      const s=document.createElement('div'); s.className='snowflake';
+      s.textContent = ['Snowflake','Snowflake','*'][Math.floor(Math.random()*3)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.fontSize = Math.random()*1.2 + 0.9 + 'em';
+      s.style.animationDuration = Math.random()*7 + 8 + 's';
+      s.style.opacity = Math.random()*0.7 + 0.3;
+      document.getElementById('snowflakes').appendChild(s);
+      setTimeout(()=>s.remove(), 16000);
+    }
+    setInterval(createSnowflake, 200);
+
+    const questions = [
+      {q:"Tôi thích làm việc trong môi trường đông người, nhiều tương tác",left:"Không thích",right:"Rất thích",type:"E"},
+      {q:"Tôi dễ dàng bắt chuyện với đồng nghiệp mới",left:"Khó khăn",right:"Rất dễ dàng",type:"E"},
+      {q:"Tôi nạp năng lượng khi ở một mình sau giờ làm",left:"Không cần",right:"Rất cần",type:"I"},
+      {q:"Tôi thích tham gia các sự kiện networking, hội thảo",left:"Hiếm khi",right:"Thường xuyên",type:"E"},
+      {q:"Tôi thoải mái phát biểu ý kiến trong cuộc họp đông người",left:"E ngại",right:"Tự tin",type:"E"},
+      {q:"Tôi tập trung vào chi tiết thực tế hơn là ý tưởng trừu tượng",left:"Ý tưởng",right:"Chi tiết",type:"S"},
+      {q:"Tôi nhớ rõ các sự kiện, con số, dữ liệu cụ thể",left:"Khó nhớ",right:"Nhớ rõ",type:"S"},
+      {q:"Tôi thích công việc có quy trình rõ ràng, đã được kiểm chứng",left:"Thích sáng tạo",right:"Thích quy trình",type:"S"},
+      {q:"Tôi học tốt nhất qua thực hành hơn là lý thuyết",left:"Lý thuyết",right:"Thực hành",type:"S"},
+      {q:"Tôi chú ý đến những gì đang xảy ra xung quanh hơn là tưởng tượng tương lai",left:"Tương lai",right:"Hiện tại",type:"S"},
+      {q:"Khi ra quyết định, tôi ưu tiên logic hơn cảm xúc",left:"Cảm xúc",right:"Logic",type:"T"},
+      {q:"Tôi khó chịu nếu ai đó không tuân thủ nguyên tắc đã đặt ra",left:"Thông cảm",right:"Khó chịu",type:"T"},
+      {q:"Tôi đánh giá hiệu suất công việc dựa trên kết quả đo lường được",left:"Cảm nhận",right:"Chỉ số",type:"T"},
+      {q:"Tôi nói thẳng khi thấy đồng nghiệp làm sai",left:"Giữ hòa khí",right:"Nói thẳng",type:"T"},
+      {q:"Tôi ít bị ảnh hưởng bởi cảm xúc cá nhân khi đánh giá vấn đề",left:"Dễ ảnh hưởng",right:"Ít ảnh hưởng",type:"T"},
+      {q:"Tôi thích để công việc linh hoạt, không cần kế hoạch chi tiết",left:"Cần kế hoạch",right:"Linh hoạt",type:"P"},
+      {q:"Tôi thường trì hoãn đến phút cuối mới hoàn thành deadline",left:"Hiếm khi",right:"Thường xuyên",type:"P"},
+      {q:"Tôi thoải mái khi phải thay đổi kế hoạch đột ngột",left:"Không thoải mái",right:"Hoàn toàn ổn",type:"P"},
+      {q:"Tôi thích bắt đầu nhiều dự án cùng lúc hơn là hoàn thành từng cái",left:"Hoàn thành trước",right:"Nhiều dự án",type:"P"},
+      {q:"Tôi không thích bị ràng buộc bởi lịch trình cố định",left:"Thích cố định",right:"Không thích",type:"P"},
+      {q:"Tôi thường nghĩ về ý nghĩa sâu xa của cuộc sống và các sự kiện",left:"Hiếm khi",right:"Rất hay",type:"N"},
+      {q:"Tôi thích đọc sách khoa học viễn tưởng hoặc triết học hơn là tiểu thuyết thực tế",left:"Thực tế",right:"Viễn tưởng",type:"N"},
+      {q:"Tôi hay tưởng tượng ra nhiều khả năng trong tương lai",left:"Chỉ nghĩ hiện tại",right:"Rất nhiều",type:"N"},
+      {q:"Tôi dễ đồng cảm và đặt mình vào vị trí của người khác",left:"Khó đồng cảm",right:"Rất dễ",type:"F"},
+      {q:"Tôi cảm thấy khó chịu khi phải phê bình ai đó một cách nặng nề",left:"Dễ nói",right:"Rất khó",type:"F"},
+      {q:"Tôi quan tâm đến việc mọi người trong nhóm đang cảm thấy thế nào",left:"Chỉ quan tâm kết quả",right:"Rất quan tâm",type:"F"},
+      {q:"Tôi thích làm việc theo cảm hứng hơn là theo kế hoạch cứng nhắc",left:"Theo kế hoạch",right:"Theo cảm hứng",type:"P"},
+      {q:"Tôi hay bị phân tâm bởi những ý tưởng mới dù đang làm việc",left:"Không dễ",right:"Rất dễ",type:"N"},
+      {q:"Tôi cảm thấy cần phải giúp đỡ người khác dù họ không yêu cầu",left:"Không cần",right:"Luôn muốn",type:"F"},
+      {q:"Tôi thích thử những cách làm hoàn toàn mới dù chưa ai làm",left:"An toàn đã kiểm chứng",right:"Thích thử mới",type:"N"}
+    ];
+
+    const personalityData = {
+      "ISTJ": {name:"Người trách nhiệm",desc:"Bạn lên kế hoạch Giáng sinh từ tháng 10, mọi thứ phải đúng giờ đúng gu."},
+      "ISFJ": {name:"Người bảo vệ",desc:"Bạn biến ngôi nhà thành tổ ấm ấm cúng nhất, nhớ từng sở thích của mọi người."},
+      "INFJ": {name:"Người lý tưởng",desc:"Bạn tìm ý nghĩa sâu sắc trong từng chiếc hộp quà, viết thiệp tay dài hàng trang."},
+      "INTJ": {name:"Nhà chiến lược",desc:"Bạn đã lập bảng Excel phân bổ ngân sách quà tặng, hiệu quả tối đa."},
+      "ISTP": {name:"Thợ thủ công",desc:"Bạn tự tay làm đồ trang trí, sửa đèn LED hỏng, thoải mái thay đổi kế hoạch."},
+      "ISFP": {name:"Nghệ sĩ",desc:"Cây thông nhà bạn là tác phẩm nghệ thuật sống động, mỗi quả châu đều được chọn theo cảm hứng."},
+      "INFP": {name:"Người mơ mộng",desc:"Bạn tưởng tượng mùa Giáng sinh hoàn hảo như phim, tin vào phép màu tình yêu."},
+      "INTP": {name:"Nhà tư duy",desc:"Bạn tò mò nguồn gốc ông già Noel, thích tranh luận ý nghĩa thực sự của lễ hội."},
+      "ESTP": {name:"Người hành động",desc:"Bạn là trung tâm bữa tiệc, khuấy động không khí bằng trò chơi và biểu diễn bất ngờ."},
+      "ESFP": {name:"Người biểu diễn",desc:"Bạn hát karaoke Noel suốt đêm, nhảy múa bên cây thông, biến mọi khoảnh khắc thành sân khấu."},
+      "ENFP": {name:"Người truyền cảm hứng",desc:"Bạn nghĩ ra 1001 ý tưởng mới: tiệc hóa trang, săn quà bí mật, video chúc mừng siêu sáng tạo."},
+      "ENTP": {name:"Người tranh luận",desc:"Bạn đề xuất ăn mừng kiểu Mexico, chơi White Elephant, luôn có ý tưởng phá cách."},
+      "ESTJ": {name:"Người quản lý",desc:"Bạn phân công nhiệm vụ rõ ràng: ai trang trí, ai nấu ăn, ai mua quà, đúng deadline."},
+      "ESFJ": {name:"Người chăm sóc",desc:"Bạn muốn cả thế giới được vui, chuẩn bị 50 phần quà nhỏ xinh và ôm hết mọi người."},
+      "ENFJ": {name:"Người dẫn dắt",desc:"Bạn tổ chức hoạt động tập thể, kết nối mọi người qua những câu chuyện ý nghĩa."},
+      "ENTJ": {name:"Nhà lãnh đạo",desc:"Bạn biến Giáng sinh thành sự kiện hoành tráng: thuê địa điểm, mời 200 khách, có pháo hoa lúc 0h."}
+    };
+
+    const top4 = {
+      "ISTJ": [{name:"Kiểm toán viên (Big4)", fit:96},{name:"Chuyên viên hải quan", fit:93},{name:"Kỹ sư kiểm soát chất lượng", fit:91},{name:"Quản lý kho vận", fit:88}],
+      "ISFJ": [{name:"Điều dưỡng", fit:97},{name:"Giáo viên tiểu học", fit:94},{name:"Nhân viên xã hội", fit:91},{name:"HRBP", fit:89}],
+      "INFJ": [{name:"Nhà trị liệu tâm lý", fit:97},{name:"Biên kịch / Tác giả", fit:93},{name:"UX Writer", fit:90},{name:"Giám đốc NGO", fit:88}],
+      "INTJ": [{name:"Chiến lược gia doanh nghiệp", fit:98},{name:"Chuyên gia an ninh mạng", fit:95},{name:"Quỹ đầu tư", fit:92},{name:"Kiến trúc sư hệ thống", fit:90}],
+      "ISTP": [{name:"Kỹ sư robot", fit:95},{name:"Lập trình nhúng", fit:92},{name:"Phi công", fit:89},{name:"Thợ cơ khí CNC", fit:87}],
+      "ISFP": [{name:"Nhiếp ảnh gia", fit:96},{name:"Thiết kế nội thất", fit:93},{name:"Họa sĩ minh họa", fit:90},{name:"Đầu bếp bánh", fit:88}],
+      "INFP": [{name:"Biên kịch phim", fit:96},{name:"Content ý nghĩa", fit:92},{name:"Nhà hoạt động môi trường", fit:89},{name:"Art therapist", fit:87}],
+      "INTP": [{name:"Nghiên cứu AI", fit:98},{name:"Chuyên gia mật mã", fit:94},{name:"Blockchain Dev", fit:91},{name:"Nhà vật lý lý thuyết", fit:88}],
+      "ESTP": [{name:"Doanh nhân khởi nghiệp", fit:97},{name:"Trader chứng khoán", fit:93},{name:"Quản lý sự kiện", fit:90},{name:"Cảnh sát đặc nhiệm", fit:88}],
+      "ESFP": [{name:"Content Creator", fit:98},{name:"Ca sĩ / MC", fit:95},{name:"Hướng dẫn viên du lịch", fit:91},{name:"Diễn viên hài", fit:89}],
+      "ENFP": [{name:"Copywriter / Creative Director", fit:97},{name:"Event Planner", fit:94},{name:"Coach bản thân", fit:91},{name:"Travel Blogger", fit:89}],
+      "ENTP": [{name:"Founder startup", fit:98},{name:"Marketing viral", fit:94},{name:"Diễn giả TEDx", fit:91},{name:"Luật sư tranh tụng", fit:89}],
+      "ESTJ": [{name:"CEO", fit:98},{name:"Quản lý dự án xây dựng", fit:95},{name:"Sĩ quan quân đội", fit:92},{name:"Hiệu trưởng", fit:90}],
+      "ESFJ": [{name:"Quản lý nhân sự", fit:96},{name:"Wedding Planner", fit:93},{name:"Giáo viên mầm non", fit:91},{name:"Quản lý khách sạn 5*", fit:89}],
+      "ENFJ": [{name:"Diễn giả truyền cảm hứng", fit:97},{name:"Giám đốc quỹ từ thiện", fit:94},{name:"Coach lãnh đạo", fit:91},{name:"Chính trị gia", fit:89}],
+      "ENTJ": [{name:"CEO tập đoàn", fit:99},{name:"Chính trị gia cấp cao", fit:96},{name:"Quỹ VC", fit:93},{name:"Tổng giám đốc", fit:91}]
+    };
+
+    const advice = {
+      "ISTJ": "Bạn cực kỳ đáng tin cậy và trách nhiệm. Hãy chọn môi trường ổn định (Big4, ngân hàng, cơ quan nhà nước). Học thêm ACCA/CFA sẽ giúp bạn thăng tiến cực nhanh – lương kiểm toán Big4 hiện 18–30tr/tháng.",
+      "ISFJ": "Trái tim ấm áp của bạn hợp nhất với ngành chăm sóc người khác. Điều dưỡng, giáo viên, HR là thiên đường của bạn. Học thêm tiếng Nhật/Đức → lương điều dưỡng nước ngoài 60–100tr/tháng.",
+      "INFJ": "Bạn sinh ra để tạo ra giá trị và ý nghĩa. Trị liệu tâm lý, viết sách, NGO sẽ khiến bạn sống đúng với sứ mệnh. Xây kênh YouTube về tâm lý ngay hôm nay.",
+      "INTJ": "Thiên tài chiến lược! Nhắm thẳng CEO, quỹ đầu tư, an ninh mạng. Học MBA + chứng chỉ security → 5–7 năm nữa bạn hoàn toàn có thể làm chủ một tập đoàn.",
+      "ISTP": "Bậc thầy kỹ thuật. Robot, lập trình nhúng, hàng không đang thiếu người cực kỳ. Lương kỹ sư robot hiện 40–120tr/tháng.",
+      "ISFP": "Nghệ thuật là máu thịt. Nhiếp ảnh, thiết kế, ẩm thực cao cấp sẽ cho bạn cuộc sống tự do và hạnh phúc. Một bức ảnh viral = đổi đời.",
+      "INFP": "Bạn sống vì lý tưởng. Phim ảnh, content ý nghĩa, hoạt động xã hội là nơi bạn tỏa sáng nhất.",
+      "INTP": "Tương lai thuộc về bạn. AI, blockchain, mật mã học – lương researcher 80–250tr/tháng là chuyện bình thường.",
+      "ESTP": "Bạn sinh ra để làm giàu nhanh. Khởi nghiệp, trading, sự kiện lớn là DNA của bạn. Nhiều ESTP 25 tuổi đã sở hữu công ty trăm tỷ.",
+      "ESFP": "Sân khấu là nhà. TikTok, ca hát, MC – bạn chỉ cần lên sóng là nổi tiếng. 2026 có thể là KOL triệu đô.",
+      "ENFP": "Nguồn cảm hứng sống. Copywriter, event, coach – một ý tưởng hay có thể biến bạn thành triệu phú.",
+      "ENTP": "Kẻ thay đổi cuộc chơi. Startup, marketing viral, diễn giả – nhiều ENTP 30 tuổi đã bán công ty nghìn tỷ.",
+      "ESTJ": "Lãnh đạo bẩm sinh. CEO, quản lý dự án, quân đội – bạn sẽ lên đỉnh rất nhanh.",
+      "ESFJ": "Trái tim tổ chức. HR, wedding planner, giáo dục – bạn làm gì cũng được yêu quý, lương GM khách sạn 5* 80–150tr.",
+      "ENFJ": "Bạn sinh ra để dẫn dắt con người. Diễn giả, coach, chính trị – bạn sẽ thay đổi cả thế giới.",
+      "ENTJ": "Vua tương lai. CEO tập đoàn, chính trị gia, quỹ VC – 10 năm nữa bạn sẽ ở top 1% người giàu nhất Việt Nam."
+    };
+
+    function startQuiz(){
+      document.getElementById("welcome").style.display="none";
+      document.getElementById("main-content").style.display="block";
+      document.getElementById("main-content").scrollIntoView({behavior:"smooth"});
+      const q = document.getElementById("questions");
+      if(q.children.length===0){
+        questions.forEach((item,i)=>{
+          const d=document.createElement("div"); d.className="question";
+          d.innerHTML=`<p>${i+1}. ${item.q}</p>
+            <div style="position:relative">
+              <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:0.95rem;font-weight:600">
+                <span>${item.left}</span><span>${item.right}</span>
+              </div>
+              <input type="range" min="0" max="100" value="50" class="slider" id="s${i}" oninput="updateValue(this,${i})">
+              <div class="value-display" id="v${i}">50%</div>
+            </div>`;
+          q.appendChild(d);
+        });
+      }
+    }
+
+    function updateValue(s,i){
+      const v=s.value;
+      document.getElementById(`v${i}`).textContent=v+"%";
+      document.getElementById(`v${i}`).style.left=`calc(${v}% - 40px)`;
+      const answered = [...document.querySelectorAll('.slider')].filter(x=>x.value!=50).length;
+      document.getElementById("progress").style.width=(answered/questions.length*100)+"%";
+    }
+
+    function submitQuiz(){
+      const raw={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+      questions.forEach((q,i)=>{
+        const v = parseInt(document.getElementById(`s${i}`).value);
+        if (q.type === "E") { raw.E += v; raw.I += 100 - v; }
+        else if (q.type === "I") { raw.I += v; raw.E += 100 - v; }
+        else if (q.type === "S") { raw.S += v; raw.N += 100 - v; }
+        else if (q.type === "N") { raw.N += v; raw.S += 100 - v; }
+        else if (q.type === "T") { raw.T += v; raw.F += 100 - v; }
+        else if (q.type === "F") { raw.F += v; raw.T += 100 - v; }
+        else if (q.type === "J") { raw.J += v; raw.P += 100 - v; }
+        else if (q.type === "P") { raw.P += v; raw.J += 100 - v; }
+      });
+
+      const totalPerAxis = questions.length * 50;
+      const pct = {
+        E: Math.round(raw.E / totalPerAxis * 100),
+        I: Math.round(raw.I / totalPerAxis * 100),
+        S: Math.round(raw.S / totalPerAxis * 100),
+        N: Math.round(raw.N / totalPerAxis * 100),
+        T: Math.round(raw.T / totalPerAxis * 100),
+        F: Math.round(raw.F / totalPerAxis * 100),
+        J: Math.round(raw.J / totalPerAxis * 100),
+        P: Math.round(raw.P / totalPerAxis * 100)
+      };
+
+      const type = (pct.E > pct.I ? "E" : "I") +
+                   (pct.N > pct.S ? "N" : "S") +
+                   (pct.F > pct.T ? "F" : "T") +
+                   (pct.P > pct.J ? "P" : "J");
+
+      document.getElementById("mbtiType").textContent = type;
+      document.getElementById("personality").innerHTML = `<strong>${personalityData[type].name}</strong><br>${personalityData[type].desc}`;
+
+      const jobs = top4[type];
+      const html = jobs.map((j,i)=>`
+        <li>
+          <div class="rank">#${i+1}</div>
+          <div class="job-name">${j.name}</div>
+          <div class="fit-text">Độ phù hợp: <strong style="color:#FFD700" id="num${i}">0</strong>%</div>
+          <div class="fit-bar"><div class="fit-fill" id="bar${i}" style="width:0"></div></div>
+        </li>
+      `).join('');
+      document.getElementById("suggestions").innerHTML = html;
+
+      document.getElementById("advice").innerHTML = `<strong>LỜI KHUYÊN RIÊNG CHO ${type}:</strong><br><br>${advice[type]}`;
+
+      document.getElementById("result").style.display="block";
+      document.getElementById("result").scrollIntoView({behavior:"smooth"});
+
+      setTimeout(()=>{
+        jobs.forEach((j,i)=>{
+          const bar = document.getElementById(`bar${i}`);
+          const num = document.getElementById(`num${i}`);
+          bar.style.width = j.fit + '%';
+          let count = 0;
+          const timer = setInterval(()=>{
+            count += Math.ceil((j.fit - count)/8);
+            num.textContent = count;
+            if(count >= j.fit){ clearInterval(timer); num.textContent = j.fit; }
+          }, 80);
+        });
+      }, 600);
+    }
+  </script>
+</body>
+</html>
